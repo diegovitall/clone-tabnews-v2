@@ -66,7 +66,8 @@ describe("Use case: Registration Flow (all successful)", () => {
 
   test("Activate account", async () => {
     const activationResponse = await fetch(
-      `http://localhost:3000/api/v1/activations/${activationTokenId}`, {
+      `http://localhost:3000/api/v1/activations/${activationTokenId}`,
+      {
         method: "PATCH",
       },
     );
@@ -80,7 +81,27 @@ describe("Use case: Registration Flow (all successful)", () => {
     expect(activateUser.features).toEqual(["create:session"]);
   });
 
-  test("Login", async () => {});
+  test("Login", async () => {
+    const createSessionResponse = await fetch(
+      "http://localhost:3000/api/v1/sessions",
+      {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+        },
+        body: JSON.stringify({
+          email: "registration.flow@email.com",
+          password: "RegistrationFlowPassword",
+        }),
+      },
+    );
+    expect(createSessionResponse.status).toBe(201);
+
+    const createSessionsResponseBody = await createSessionResponse.json();
+    expect(createSessionsResponseBody.user_id).toEqual(
+      createUserResponseBody.id,
+    );
+  });
 
   test("Get user information", async () => {});
 });
