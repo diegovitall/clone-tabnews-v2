@@ -28,5 +28,5 @@ async function patchHandler(request, response) {
     usedActivationToken,
   );
 
-  return response.status(200).json(usedActivationToken);
+  return response.status(200).json(secureOutputValues);
 }

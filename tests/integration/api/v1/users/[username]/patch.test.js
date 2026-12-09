@@ -309,7 +309,7 @@ describe("PATCH /api/v1/users/[username]", () => {
         await orchestrator.activateUser(privilegedUser);
 
       await orchestrator.addFeaturesToUser(privilegedUser, [
-        "update:users:others",
+        "update:user:others",
       ]);
 
       const privilegedUserSession = await orchestrator.createSession(

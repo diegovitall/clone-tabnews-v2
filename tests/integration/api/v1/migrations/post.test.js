@@ -1,5 +1,4 @@
 import orchestrator from "tests/orchestrator.js";
-import { ForbiddenError } from "infra/errors.js";
 
 beforeAll(async () => {
   await orchestrator.waitForAllServices();
